@@ -1,0 +1,20 @@
+# Root
+node_modules
+.env
+
+# Backend
+backend/node_modules
+backend/.env
+
+# Frontend
+frontend/node_modules
+frontend/.env
+frontend/build
+
+# Common
+dist
+build
+
+notes.md
+notes_frontend.md
+notes_search+Pagination.md
