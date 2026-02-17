@@ -5,7 +5,7 @@ node_modules
 # Backend
 backend/node_modules
 backend/.env
-
+backend/middleware/uploads1.js
 # Frontend
 frontend/node_modules
 frontend/.env
@@ -14,7 +14,3 @@ frontend/build
 # Common
 dist
 build
-
-notes.md
-notes_frontend.md
-notes_search+Pagination.md

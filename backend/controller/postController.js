@@ -75,7 +75,7 @@ export const addPost = expressAsyncHandler(async (req, res, next) => {
           (error, result) => {
             if (error) return reject(error);
             resolve(result);
-          }
+          },
         );
 
         streamifier.createReadStream(req.file.buffer).pipe(uploadStream);
@@ -103,52 +103,6 @@ export const addPost = expressAsyncHandler(async (req, res, next) => {
   }
 });
 
-// export const addPost = expressAsyncHandler(async (req, res, next) => {
-//   // res.send('ADD A POST')
-//   try {
-//      const { todo, date, completed } = req.body;
-//      if(!req.body){
-//         return res.status(400).json({
-//         success: false,
-//         error: "",
-//       });
-//      }
-
-//     const { title, content, category } = req.body;
-//     if (!title || !content || !category) {
-//       return res.status(400).json({
-//         success: false,
-//         error: "Please add all the fields",
-//       });
-//     }
-//     // ⭐ If Multer uploaded an image
-//     let image = null;
-//     if (req.file) {
-//       image = `/uploads/${req.file.filename}`; // Public URL path
-//     }
-
-//     const post = await Post.create({
-//       ...req.body,
-//       image,
-//       category,
-//       user: req.user.id,
-//     });
-//     // return res.status(200).json({
-//     //   success: true,
-//     //   data: post,
-//     // });
-//     return res.status(200).json(post);
-//   } catch (error) {
-//     // return res.status(500).json({
-//     //     success:false,
-//     //     error: `Server Error`
-//     // })
-//     next(error);
-//   }
-// });
-//@desc Update a post
-//@router PUT /api/posts/:id
-//@access public
 export const editPost = expressAsyncHandler(async (req, res, next) => {
   try {
     // 1️⃣ Find post first
@@ -196,7 +150,7 @@ export const editPost = expressAsyncHandler(async (req, res, next) => {
           (error, result) => {
             if (error) return reject(error);
             resolve(result);
-          }
+          },
         );
         streamifier.createReadStream(req.file.buffer).pipe(uploadStream);
       });
@@ -214,76 +168,15 @@ export const editPost = expressAsyncHandler(async (req, res, next) => {
     const updatedPost = await Post.findByIdAndUpdate(
       req.params.id,
       updatedData,
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
 
-    // 6️⃣ Send response
-    // return res.status(200).json({
-    //   success: true,
-    //   message: "Post updated",
-    //   data: updatedPost,
-    // });
     return res.status(200).json(updatedPost);
   } catch (error) {
     next(error);
   }
 });
 
-// export const editPost = expressAsyncHandler(async (req, res, next) => {
-//   // res.send('UPDATE A POST')
-//   try {
-//     //check for user
-//     if (!req.user) {
-//       res.status(401).json({
-//         message: "User not found",
-//       });
-//     }
-//     //Check if the logged user matches the post user
-//     if (post.user.toString() !== req.user.id) {
-//       res.status(401).json({
-//         message: "User not Authorized",
-//       });
-//     }
-
-//     const post = await Post.findByIdAndUpdate(req.params.id, req.body, {
-//       new: true,
-//       runValidators: true,
-//     });
-//     //check for wrong object_id
-//     if (!post) {
-//       return res.status(404).json({
-//         success: false,
-//         error: "Post not found",
-//       });
-//     } //
-//     //If entire json data(body) is missing
-//     if (!req.body) {
-//       return res.status(400).json({
-//         success: false,
-//         error: "Body is missing",
-//       });
-//     }
-//     //If empty {} is given
-//     if (Object.keys(req.body).length === 0) {
-//       return res.status(400).json({
-//         success: false,
-//         error: "No fields provided for update",
-//       });
-//     }
-
-//     return res.status(200).json({
-//       success: true,
-//       message: `Post updated`,
-//       data: post, //shows nothing to show since it is deleted
-//     });
-//   } catch (error) {
-//     // return res.status(400).json({
-//     //     success:false,
-//     //     error:'Server Error'
-//     // })
-//     next(error);
-//   }
-// });
 //@desc Get a single post
 //@route GET /api/posts/:id
 //@access private
@@ -297,14 +190,6 @@ export const getPostById = expressAsyncHandler(async (req, res, next) => {
         error: "Post not found",
       });
     }
-
-    // Check if logged-in user owns this post
-    // if (post.user.toString() !== req.user.id) {
-    //   return res.status(401).json({
-    //     success: false,
-    //     error: "User not authorized",
-    //   });
-    // }
 
     return res.status(200).json(post);
   } catch (error) {
@@ -395,11 +280,7 @@ export const deletePost = expressAsyncHandler(async (req, res, next) => {
     }
 
     await post.deleteOne();
-    // return res.status(200).json({
-    //   success: true,
-    //   message: `Post deleted`,
-    //   data: {}, //shows nothing to show since it is deleted
-    // });
+
     return res.status(200).json({});
   } catch (error) {
     // return res.status(400).json({

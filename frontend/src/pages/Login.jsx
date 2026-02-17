@@ -18,7 +18,7 @@ function Login() {
   const navigate = useNavigate();
 
   const { user, isSuccess, isLoading, message, isError } = useSelector(
-    (state) => state.auth
+    (state) => state.auth,
   );
 
   useEffect(() => {
