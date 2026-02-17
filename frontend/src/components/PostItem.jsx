@@ -23,7 +23,6 @@ function PostItem({ id, title, content, image, category, likes, postUserId }) {
     safeContent.length > 100
       ? safeContent.substring(0, 100) + "..."
       : safeContent;
-  console.log("POST IMAGE:", image); // ✅ HERE
   return (
     <div className="card p-3 mb-3 d-flex flex-column h-100">
       <h4>{title || "Untitled Post"}</h4>
@@ -40,18 +39,7 @@ function PostItem({ id, title, content, image, category, likes, postUserId }) {
           }}
         />
       )}
-      {/* {image && (
-        <img
-          src={image}
-          alt="Post"
-          style={{
-            width: "150px",
-            height: "150px",
-            margin: "0 auto 10px",
-            borderRadius: "8px",
-          }}
-        />
-      )} */}
+
       <p>Category: {category}</p>
       <p className="preview-text flex-grow-1">{preview}</p>
       {/* ❤️ Like Button */}
@@ -84,9 +72,6 @@ function PostItem({ id, title, content, image, category, likes, postUserId }) {
       <Link to={`/post/${id.toString()}`} className="btn btn-sm mt-auto">
         Read More
       </Link>
-      {/* <Link to={`/post/${id}`} className="btn btn-sm mt-auto">
-        Read More
-      </Link> */}
     </div>
   );
 }

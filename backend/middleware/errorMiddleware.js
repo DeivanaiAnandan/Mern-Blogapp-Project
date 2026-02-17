@@ -1,9 +1,7 @@
 // middleware/errorMiddleware.js
 const errorHandler = (err, req, res, next) => {
-  console.error(err.stack); // ✅ logs the full error stack for debugging
+  // console.error(err.stack); // ✅ logs the full error stack for debugging
 
-  // Handle Mongoose validation errors
-  //if any one field is empty title="", type is checked here
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map(val => val.message);
     return res.status(400).json({

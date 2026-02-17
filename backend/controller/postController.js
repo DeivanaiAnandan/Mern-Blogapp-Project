@@ -50,9 +50,6 @@ export const getMyPosts = expressAsyncHandler(async (req, res, next) => {
 //@access public
 
 export const addPost = expressAsyncHandler(async (req, res, next) => {
-  console.log("Cloudinary KEY:", process.env.CLOUDINARY_API_KEY);
-  console.log("Cloudinary NAME:", process.env.CLOUDINARY_CLOUD_NAME);
-  console.log("Cloudinary SECRET:", process.env.CLOUDINARY_API_SECRET);
   try {
     const { title, content, category } = req.body;
 

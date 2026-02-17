@@ -39,18 +39,7 @@ function PostForm() {
     });
   };
 
-  // const onSubmit = (e) => {
-  //   e.preventDefault();
-  //   // console.log(formData);
-  //   dispatch(createPost(formData));
-
-  //   setFormData({
-  //     title: "",
-  //     content: "",
-  //   });
-  // };
-
-  const onChange = (e) => {
+   const onChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,

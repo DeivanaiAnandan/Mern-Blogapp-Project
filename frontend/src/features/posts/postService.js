@@ -2,8 +2,6 @@ import axios from "axios";
 const API_URL = "/api/posts/";
 
 //create a post
-//need to send the data so three arguments in axios.post(API_URL, postData, config)
-//config as the user is also sent (protected route)
 const createPost = async (postData, token) => {
   const config = {
     headers: {
@@ -16,14 +14,12 @@ const createPost = async (postData, token) => {
 };
 
 //Get All posts
-//no need for config as we are sending it for public
+
 const getAllPosts = async () => {
   const response = await axios.get(API_URL);
   return response.data;
 };
 //Get My posts
-//no need send any data here so only two arguments in axios.get(API_URL, config)
-//config as the user is also sent (protected route)
 const getMyPosts = async (token) => {
   const config = {
     headers: {
@@ -78,12 +74,11 @@ const addComment = async (postId, text, token) => {
   const response = await axios.post(
     `/api/posts/${postId}/comment`,
     { text },
-    config
+    config,
   );
 
   return response.data;
 };
-
 
 // DELETE POST
 const deletePost = async (id, token) => {
@@ -105,7 +100,7 @@ const postService = {
   deletePost,
   editPost,
   toggleLike,
-  addComment
+  addComment,
 };
 
 export default postService;
